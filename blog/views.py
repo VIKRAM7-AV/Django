@@ -1,15 +1,16 @@
 from django.shortcuts import render, redirect
 from django.http import HttpResponse
+from django.urls import reverse
 
 # Create your views here.
 def index(request):
-    return HttpResponse("Hello wolrd, I Am  vikram")
+    return render(request, "index.html")
 
 def details(request,posta_id):
     return HttpResponse(f"This is a post detial page.. {posta_id} ")
 
 def new_url_view(request):
-    return HttpResponse("This is a new Url Fn")
+    return render(request, "detail\details.html")
 
 def old_url_view(request):
-    return redirect("new_url")
+    return redirect(reverse("blog:new_url"))
