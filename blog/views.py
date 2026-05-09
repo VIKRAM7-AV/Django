@@ -4,7 +4,8 @@ from django.urls import reverse
 
 # Create your views here.
 def index(request):
-    return render(request, "index.html")
+    title="InstaBlog ui"
+    return render(request, "index.html", {'title':title})
 
 def details(request,posta_id):
     return HttpResponse(f"This is a post detial page.. {posta_id} ")
